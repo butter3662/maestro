@@ -394,7 +394,7 @@ def find_var(src, name):
     # 첫 { 를 찾고 균형 맞춰 끝까지
     j = src.index('{', i)
     head = src[i:j]
-    if '=' in head or '\n\n' in head or len(head) > 80: raise SystemExit('not music ' + name)
+    if '#' in head or '\n\n' in head or len(head) > 120: raise SystemExit('not music ' + name)
     d = 0; k = j
     while k < len(src):
         if src[k] == '{': d += 1
