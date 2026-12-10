@@ -181,7 +181,7 @@ table.res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 
     <h2>정보</h2>
     <div class="card"><div class="meta" style="line-height:1.6">일반 곡의 선율은 flutetunes.com 공개 플루트 악보로 음을 확인했고 반주는 게임용으로 편곡했다.<br>보스곡(쇼팽 에튀드 3곡, 월광 3악장)과 할렐루야·G선상의 아리아·첼로 모음곡 전주곡은 Mutopia Project의 악보 소스를 읽어 원곡 음을 그대로 썼다. 월광 소나타 3악장 악보: Chris Sawer, Stewart Holmes 조판, CC BY-SA 2.5. 악기 소리: FluidR3 GM 사운드폰트(Frank Wen, github.com/gleitz/midi-js-soundfonts), CC BY 3.0. 쇼팽 에튀드 악보: Roland Goretzki 조판, 퍼블릭 도메인. 라 캄파넬라: pianoclassics.net의 퍼블릭 도메인 악보(MuseScore 조판)에서 음을 읽어 앞부분 20마디를 썼다. 운명·비창 3악장·자장가·강아지 왈츠·즉흥환상곡·송어·마왕·작은 별 변주곡·달빛: Mutopia Project 퍼블릭 도메인 악보. 카프리스 24번: Samuel Rummel 조판, CC BY-SA 4.0. 결혼 행진곡: Alexander Brock 조판, CC BY-SA 4.0. 카르멘 전주곡: Alex O'S 조판, CC BY-SA 2.5. 왕벌의 비행·세레나데(리스트 편곡)·하바네라: pianoclassics.net 퍼블릭 도메인 악보. 겨울바람: Knute Snortum 조판, CC BY-SA 4.0. 사탕요정의 춤: neonscribe/lilypond-lead-sheets 리드시트(퍼블릭 도메인 헌정)의 선율·화음으로 반주를 만들었다. G선상의 아리아 악보: jeff covey 조판, CC BY-SA 3.0. 할렐루야 악보: Joshua Koo 조판, 첼로 모음곡 1번 전주곡 악보: Andreas Scherer 조판, 퍼블릭 도메인.</div></div>
-    <div class="ver">Maestro v0.6.6</div>
+    <div class="ver">Maestro v0.6.7</div>
   </div>
   <nav id="tabbar"><button data-tab="songs" class="on"><i>🎼</i>곡</button><button data-tab="set"><i>⚙️</i>설정</button></nav>
 </section>
@@ -520,7 +520,12 @@ function compileMapped(song,size,dec,Q,qb,endQ){
     lines.bass.push({q:e,d,m:bot+12,v:V.bass});lines.cb.push({q:e,d,m:bot,v:V.cb});endCh.forEach(n=>lines.pno.push({...n,v:V.pno}));}
   for(let bi=0;bi<song.bars.length;bi++){const q0=bi*Q;if(DYN[song.bars[bi].d]<.79)continue;
     lines.perc.push({q:q0,d:1,m:-1,v:.6});if(bi%8===0||bi===song.bars.length-1)lines.perc.push({q:q0,d:2,m:-2,v:.5});}
-  if(size==='p')lines.solo=soloLine({pno:Object.entries(P).filter(([k])=>k!=='end').flatMap(([k,a])=>a)},false);
+  if(size==='p'){
+    const raw=Object.entries(P).filter(([k])=>k!=='end');
+    // 원곡이 한 줄짜리 독주(카프리스, 무반주 첼로)면 왼손이 없으므로, 박마다 가장 낮은 음을 두 옥타브 아래에서 짚는 베이스를 붙인다
+    const bassLine=raw.length===1?lowPerBeat(raw[0][1]).map(n=>{let m=n.m-24;while(m<33)m+=12;return {...n,d:qb*.9,m};}):[];
+    lines.solo=soloLine({mel:raw.length===1?raw[0][1]:[],pno:[...(raw.length===1?[]:raw.flatMap(([k,a])=>a)),...bassLine]},false);
+  }
   dedupPno(lines,size);
   const letters='ABCDEFGHIJK';
   const seats=LAYOUT[size].map((s,i)=>({inst:s[0],role:s[1],pan:s[2],row:s[3],label:letters[i],cents:(i%3-1)*4,vx:s[4]!=null?s[4]:s[2]}));
