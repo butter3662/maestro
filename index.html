@@ -161,6 +161,7 @@ table.res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
+<div id="loadTip" style="display:none;position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.55);color:#f3e3c0;font-size:15px;display:none;align-items:center;justify-content:center;text-align:center">악기 소리 불러오는 중…</div>
 
 <section id="menu">
   <div id="tabSongs">
@@ -175,8 +176,8 @@ table.res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
     <label class="card" style="display:flex;align-items:center;gap:12px"><input type="checkbox" id="spatial" style="width:22px;height:22px;accent-color:#c99a4f"><span><b>공간 음향(서라운드)</b><div class="meta">이어폰 전용. 지휘대에 선 위치에서 각 단원 소리가 앞·좌우·거리감 있게 들린다. 스피커로 들을 때는 끄는 게 낫다.</div></span></label>
 
     <h2>정보</h2>
-    <div class="card"><div class="meta" style="line-height:1.6">일반 곡의 선율은 flutetunes.com 공개 플루트 악보로 음을 확인했고 반주는 게임용으로 편곡했다.<br>보스곡(쇼팽 에튀드 3곡, 월광 3악장)과 할렐루야·G선상의 아리아·첼로 모음곡 전주곡은 Mutopia Project의 악보 소스를 읽어 원곡 음을 그대로 썼다. 월광 소나타 3악장 악보: Chris Sawer, Stewart Holmes 조판, CC BY-SA 2.5. 쇼팽 에튀드 악보: Roland Goretzki 조판, 퍼블릭 도메인. 라 캄파넬라: pianoclassics.net의 퍼블릭 도메인 악보(MuseScore 조판)에서 음을 읽어 앞부분 20마디를 썼다. 운명·비창 3악장·자장가·강아지 왈츠·즉흥환상곡·송어·마왕·작은 별 변주곡·달빛: Mutopia Project 퍼블릭 도메인 악보. 카프리스 24번: Samuel Rummel 조판, CC BY-SA 4.0. 결혼 행진곡: Alexander Brock 조판, CC BY-SA 4.0. 카르멘 전주곡: Alex O'S 조판, CC BY-SA 2.5. 왕벌의 비행·세레나데(리스트 편곡)·하바네라: pianoclassics.net 퍼블릭 도메인 악보. 겨울바람: Knute Snortum 조판, CC BY-SA 4.0. 사탕요정의 춤: neonscribe/lilypond-lead-sheets 리드시트(퍼블릭 도메인 헌정)의 선율·화음으로 반주를 만들었다. G선상의 아리아 악보: jeff covey 조판, CC BY-SA 3.0. 할렐루야 악보: Joshua Koo 조판, 첼로 모음곡 1번 전주곡 악보: Andreas Scherer 조판, 퍼블릭 도메인.</div></div>
-    <div class="ver">Maestro v0.5.7</div>
+    <div class="card"><div class="meta" style="line-height:1.6">일반 곡의 선율은 flutetunes.com 공개 플루트 악보로 음을 확인했고 반주는 게임용으로 편곡했다.<br>보스곡(쇼팽 에튀드 3곡, 월광 3악장)과 할렐루야·G선상의 아리아·첼로 모음곡 전주곡은 Mutopia Project의 악보 소스를 읽어 원곡 음을 그대로 썼다. 월광 소나타 3악장 악보: Chris Sawer, Stewart Holmes 조판, CC BY-SA 2.5. 악기 소리: FluidR3 GM 사운드폰트(Frank Wen, github.com/gleitz/midi-js-soundfonts), CC BY 3.0. 쇼팽 에튀드 악보: Roland Goretzki 조판, 퍼블릭 도메인. 라 캄파넬라: pianoclassics.net의 퍼블릭 도메인 악보(MuseScore 조판)에서 음을 읽어 앞부분 20마디를 썼다. 운명·비창 3악장·자장가·강아지 왈츠·즉흥환상곡·송어·마왕·작은 별 변주곡·달빛: Mutopia Project 퍼블릭 도메인 악보. 카프리스 24번: Samuel Rummel 조판, CC BY-SA 4.0. 결혼 행진곡: Alexander Brock 조판, CC BY-SA 4.0. 카르멘 전주곡: Alex O'S 조판, CC BY-SA 2.5. 왕벌의 비행·세레나데(리스트 편곡)·하바네라: pianoclassics.net 퍼블릭 도메인 악보. 겨울바람: Knute Snortum 조판, CC BY-SA 4.0. 사탕요정의 춤: neonscribe/lilypond-lead-sheets 리드시트(퍼블릭 도메인 헌정)의 선율·화음으로 반주를 만들었다. G선상의 아리아 악보: jeff covey 조판, CC BY-SA 3.0. 할렐루야 악보: Joshua Koo 조판, 첼로 모음곡 1번 전주곡 악보: Andreas Scherer 조판, 퍼블릭 도메인.</div></div>
+    <div class="ver">Maestro v0.6.0</div>
   </div>
   <nav id="tabbar"><button data-tab="songs" class="on"><i>🎼</i>곡</button><button data-tab="set"><i>⚙️</i>설정</button></nav>
 </section>
@@ -739,10 +740,40 @@ function tick(acc){
 function click(t,acc){const s=ctx.createOscillator();s.type='square';s.frequency.value=acc?1760:1320;const g=ctx.createGain();g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(g);g.connect(master);s.start(t);s.stop(t+.06);}
 const BOW={violin:{att:.06,peak:.16,rel:.12,cut:4200,det:7},violin2:{att:.06,peak:.15,rel:.12,cut:3800,det:7},
            cello:{att:.08,peak:.22,rel:.15,cut:1800,det:6},cb:{att:.1,peak:.26,rel:.15,cut:900,det:5}};
+/* ---------- 실제 악기 녹음 샘플 (FluidR3 GM 사운드폰트, CC BY 3.0) ----------
+   3반음마다 하나씩 녹음을 두고, 가장 가까운 녹음의 재생 속도를 2^((m−m₀)/12)배로 바꿔 음높이를 맞춘다
+   (m: 낼 음의 MIDI 번호, m₀: 녹음된 음의 MIDI 번호). 못 받았으면 합성음으로 연주한다. */
+const SMP={violin:['violin',54,102,1],violin2:['violin',54,102,.95],cello:['cello',33,84,1.05],cb:['contrabass',24,69,1.2],
+  piano:['piano',21,108,1.1],flute:['flute',57,99,.85],trumpet:['trumpet',51,87,.8],timp:['timpani',33,63,1.3]};
+const SBUF={},SLOAD={};
+function loadSamples(insts){
+  return Promise.all([...new Set(insts.filter(i=>SMP[i]).map(i=>SMP[i][0]))].map(dir=>{
+    if(SLOAD[dir])return SLOAD[dir];
+    const [,a,b]=Object.values(SMP).find(x=>x[0]===dir),jobs=[];SBUF[dir]={};
+    for(let m=a;m<=b;m++)if(m%3===0)jobs.push(fetch(`samples/${dir}/${m}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
+      .then(x=>ctx.decodeAudioData(x)).then(buf=>{
+        // 앞 1초의 실효값(RMS)이 0.1이 되도록 크기를 맞춘다
+        const d=buf.getChannelData(0),n=Math.min(d.length,buf.sampleRate);let q=0;for(let k=0;k<n;k++)q+=d[k]*d[k];
+        SBUF[dir][m]={buf,norm:.1/Math.max(1e-4,Math.sqrt(q/n))};}).catch(()=>{}));
+    return SLOAD[dir]=Promise.all(jobs);
+  }));
+}
+function sampled(i,t,m,dur,v,out,cents){
+  const cfg=SMP[i];if(!cfg)return false;const bank=SBUF[cfg[0]];if(!bank)return false;
+  const m0=Math.min(cfg[2],Math.max(cfg[1],Math.round(m/3)*3)),sm=bank[m0];if(!sm)return false;
+  const src=ctx.createBufferSource();src.buffer=sm.buf;src.playbackRate.value=Math.pow(2,(m-m0)/12);src.detune.value=cents||0;
+  const len=sm.buf.duration/src.playbackRate.value,perc=i==='piano'||i==='timp';
+  if(!perc&&dur>len-.4){src.loop=true;src.loopStart=1.0;src.loopEnd=sm.buf.duration-.3;}   // 녹음보다 긴 음은 가운데를 반복
+  const g=ctx.createGain(),peak=v*cfg[3]*sm.norm*.9,rel=perc?(i==='timp'?.6:.25):.12,end=t+dur;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+(perc?.004:.03));
+  g.gain.setValueAtTime(peak,Math.max(t+.03,end));g.gain.linearRampToValueAtTime(0,Math.max(t+.03,end)+rel);
+  src.connect(g);g.connect(out);src.start(t);src.stop(Math.max(t+.03,end)+rel+.05);return true;
+}
 function playNote(seat,t,m,dur,v){
   const out=seat.out,i=seat.inst;
   if(m===-1)return bdrum(t,v,out);
   if(m===-2)return cymbal(t,v,out);
+  if(sampled(i,t,m,dur,v,out,BOW[i]?seat.cents:0))return;
   const f=mtof(m);
   if(BOW[i])return bowed(t,f,dur,v,out,BOW[i],seat.cents);
   if(i==='piano')return piano(t,f,dur,v,out);
@@ -810,8 +841,11 @@ $('quitBtn').addEventListener('click',()=>{G.running=false;showMenu();});
 
 function showMenu(){$('game').classList.add('hidden');$('result').classList.add('hidden');$('menu').classList.remove('hidden');renderMenu();}
 
-function startGame(songId,size,diff){
+async function startGame(songId,size,diff){
   const song=SONGS.find(s=>s.id===songId),C=compile(song,size);
+  const lt=$('loadTip');if(lt)lt.style.display='flex';
+  try{await Promise.race([loadSamples(C.seats.map(x=>x.inst)),new Promise(r=>setTimeout(r,8000))]);}catch(e){}
+  if(lt)lt.style.display='none';
   $('menu').classList.add('hidden');$('result').classList.add('hidden');$('game').classList.remove('hidden');
   // 좌석 오디오 체인
   C.seats.forEach(s=>{

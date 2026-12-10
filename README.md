@@ -11,6 +11,10 @@
 
 단일 파일(`index.html`)로 동작하며 외부 라이브러리가 없다.
 
+## 소리 출처
+
+- 악기 녹음 샘플: FluidR3 GM 사운드폰트(Frank Wen), github.com/gleitz/midi-js-soundfonts 의 mp3 변환본, CC BY 3.0. 3반음마다 하나씩 골라 `samples/`에 두었다.
+
 ## 악보 출처
 - 일반 곡 선율: flutetunes.com 공개 플루트 악보로 음을 확인, 반주·화성은 게임용 편곡.
 - 보스곡: [Mutopia Project](https://www.mutopiaproject.org) LilyPond 소스의 음을 파서로 읽어 사용.
