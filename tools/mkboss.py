@@ -10,7 +10,7 @@ SONGS = [
   [36, 48, 55, 60, 64, 67, 72], '4/4', 0, 'etude chopin op 10 no 1 waterfall 폭포 에튀드 연습곡'),
  ('blackkey', '흑건 Op.10 No.5', 'F. 쇼팽', 'ChopinFF/O10/chp-10-05/chp-10-05-lys/chp-10-05-a4.ly', 'rechtsHAUPT', 'linksHAUPT', 'deutsch', 2, 1, 49, 116, 'mf',
   [42, 54, 61, 66, 70, 73, 78], '2/4', 6, 'black key etude chopin op 10 no 5 흑건 에튀드 연습곡'),
- ('moonlight3', '월광 소나타 3악장', 'L. v. 베토벤', 'BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly', 'topmain', 'bottom', 'nederlands', 4, 1, 40, 160, 'mf',
+ ('moonlight3', '월광 소나타 3악장', 'L. v. 베토벤', 'BeethovenLv/O27/moonlight/moonlight-lys/moonlight3-a4.ly', 'topmain', 'bottom', 'nederlands', 4, 1, 64, 160, 'mf',
   [37, 49, 56, 61, 64, 68, 73], '4/4', 1, 'moonlight sonata 3rd movement beethoven presto agitato 월광 3악장'),
 ]
 out = []
