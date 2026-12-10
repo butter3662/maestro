@@ -106,6 +106,9 @@ details ul{padding-left:18px;margin:6px 0}
 #warn{position:absolute;z-index:9;left:50%;top:8px;transform:translateX(-50%);background:rgba(0,0,0,.55);padding:4px 10px;border-radius:10px;font-size:12px;color:var(--warn);pointer-events:none}
 #foot{padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:#0d0908;border-top:1px solid var(--line)}
 #progBar{height:6px;border-radius:3px;background:#2c211b;overflow:hidden}#prog{height:100%;width:0;background:linear-gradient(90deg,#c99a4f,#f0cf8e)}
+#ansBar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}#ansBar.hidden{display:none}
+#ansBar button{background:#2a1d17;color:#f3e3c0;border:1px solid var(--line);border-radius:10px;padding:12px 2px;font-size:13px;font-weight:700;word-break:keep-all}
+#ansBar button:active{background:#4a3424}
 #footTxt{text-align:center;color:var(--dim);font-size:12px;margin-top:8px}
 #padWrap{position:relative;flex:1 1 30%;min-height:160px;border-top:7px solid #2a170c;box-shadow:inset 0 1px 0 #7a5530;background:radial-gradient(ellipse at 50% 0,#22170f,#0d0907 75%)}
 #pad{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
@@ -135,6 +138,7 @@ table.res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .bossTag{float:right;font-size:12px;color:#ff9c8a;font-weight:700}
 .song .diffs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
 .song .dbtn b{font-size:14px;word-break:keep-all}
+.song .diffs.five{grid-template-columns:repeat(5,1fr)}
 .song .optLab{color:var(--dim);font-size:12px;margin-top:12px}
 .song .optLab+.diffs{margin-top:6px}
 .song .dinfo{color:var(--dim);font-size:12px;margin-top:10px;line-height:1.5}
@@ -177,7 +181,7 @@ table.res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 
     <h2>정보</h2>
     <div class="card"><div class="meta" style="line-height:1.6">일반 곡의 선율은 flutetunes.com 공개 플루트 악보로 음을 확인했고 반주는 게임용으로 편곡했다.<br>보스곡(쇼팽 에튀드 3곡, 월광 3악장)과 할렐루야·G선상의 아리아·첼로 모음곡 전주곡은 Mutopia Project의 악보 소스를 읽어 원곡 음을 그대로 썼다. 월광 소나타 3악장 악보: Chris Sawer, Stewart Holmes 조판, CC BY-SA 2.5. 악기 소리: FluidR3 GM 사운드폰트(Frank Wen, github.com/gleitz/midi-js-soundfonts), CC BY 3.0. 쇼팽 에튀드 악보: Roland Goretzki 조판, 퍼블릭 도메인. 라 캄파넬라: pianoclassics.net의 퍼블릭 도메인 악보(MuseScore 조판)에서 음을 읽어 앞부분 20마디를 썼다. 운명·비창 3악장·자장가·강아지 왈츠·즉흥환상곡·송어·마왕·작은 별 변주곡·달빛: Mutopia Project 퍼블릭 도메인 악보. 카프리스 24번: Samuel Rummel 조판, CC BY-SA 4.0. 결혼 행진곡: Alexander Brock 조판, CC BY-SA 4.0. 카르멘 전주곡: Alex O'S 조판, CC BY-SA 2.5. 왕벌의 비행·세레나데(리스트 편곡)·하바네라: pianoclassics.net 퍼블릭 도메인 악보. 겨울바람: Knute Snortum 조판, CC BY-SA 4.0. 사탕요정의 춤: neonscribe/lilypond-lead-sheets 리드시트(퍼블릭 도메인 헌정)의 선율·화음으로 반주를 만들었다. G선상의 아리아 악보: jeff covey 조판, CC BY-SA 3.0. 할렐루야 악보: Joshua Koo 조판, 첼로 모음곡 1번 전주곡 악보: Andreas Scherer 조판, 퍼블릭 도메인.</div></div>
-    <div class="ver">Maestro v0.6.0</div>
+    <div class="ver">Maestro v0.6.1</div>
   </div>
   <nav id="tabbar"><button data-tab="songs" class="on"><i>🎼</i>곡</button><button data-tab="set"><i>⚙️</i>설정</button></nav>
 </section>
@@ -191,7 +195,7 @@ table.res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
   </header>
   <div id="stage"><div class="wall"><div class="pipes"></div></div><div class="floor"></div><div class="spot s1"></div><div class="spot s2"></div><div class="spot s3"></div><div class="curtain l"></div><div class="curtain r"></div><div class="valance"></div><div class="bulbs"></div><div id="count"></div><div id="warn" class="hidden">오케스트라가 지휘를 기다린다 — 박을 저어라</div></div>
   <div id="padWrap" class="hidden"><canvas id="pad"></canvas><div id="padHint"></div><div id="beatNo"></div></div>
-  <div id="foot"><div id="progBar"><div id="prog"></div></div><div id="footTxt">이상하게 연주하는 단원을 찾아 탭하라</div></div>
+  <div id="foot"><div id="progBar"><div id="prog"></div></div><div id="ansBar" class="hidden"><button data-ans="up">음 높음 ↑</button><button data-ans="down">음 낮음 ↓</button><button data-ans="late">박자 밀림</button><button data-ans="early">박자 빨라짐</button></div><div id="footTxt">이상하게 연주하는 단원을 찾아 탭하라</div></div>
 </section>
 
 <div id="result" class="modal hidden"><div class="box" id="resBox"></div></div>
@@ -471,6 +475,7 @@ const INST={
 };
 // [악기, 역할, 좌우 위치(-1~1), 줄(0=앞,1=뒤)]
 const LAYOUT={
+  p :[['piano','solo',0,0]],
   3 :[['violin','mel',-.5,0],['cello','bass',.5,0],['piano','pno',0,1]],
   5 :[['violin','mel',-.6,0],['cello','bass',.6,0],['piano','pno',-.55,1],['flute','fl',0,1],['trumpet','tpt',.55,1]],
   7 :[['violin','mel',-.6,0],['violin2','har',0,0],['cello','bass',.6,0],
@@ -515,11 +520,12 @@ function compileMapped(song,size,dec,Q,qb,endQ){
     lines.bass.push({q:e,d,m:bot+12,v:V.bass});lines.cb.push({q:e,d,m:bot,v:V.cb});endCh.forEach(n=>lines.pno.push({...n,v:V.pno}));}
   for(let bi=0;bi<song.bars.length;bi++){const q0=bi*Q;if(DYN[song.bars[bi].d]<.79)continue;
     lines.perc.push({q:q0,d:1,m:-1,v:.6});if(bi%8===0||bi===song.bars.length-1)lines.perc.push({q:q0,d:2,m:-2,v:.5});}
+  if(size==='p')lines.solo=soloLine(lines,!!song.map);
   dedupPno(lines,size);
   const letters='ABCDEFGHIJK';
   const seats=LAYOUT[size].map((s,i)=>({inst:s[0],role:s[1],pan:s[2],row:s[3],label:letters[i],cents:(i%3-1)*4,vx:s[4]!=null?s[4]:s[2]}));
   const events=[];
-  seats.forEach((s,si)=>lines[s.role].forEach(n=>{if(n.q>endQ+1e-9)return;events.push({seat:si,b:n.q/qb,dp:Math.min(n.d*.95,endQ+Q-n.q)/qb,m:n.m,v:n.v});}));
+  seats.forEach((s,si)=>lines[s.role].forEach(n=>{if(n.q>endQ+1e-9)return;events.push({seat:si,b:n.q/qb,dp:Math.min(n.d*.95,endQ+Q-n.q)/qb,m:n.m,v:n.v,h:n.h});}));
   events.sort((a,b)=>a.b-b.b||a.seat-b.seat);
   return {seats,events,totalBeats:endQ/qb,barDyn:song.bars.map(b=>DYN[b.d])};
 }
@@ -555,15 +561,27 @@ function compileParts(song,size){
     lines.perc.push({q:q0,d:1,m:-1,v:.7});
     if(bi%8===0||bi===song.bars.length-1)lines.perc.push({q:q0,d:2,m:-2,v:.55});
   }
+  if(size==='p')lines.solo=soloLine(lines,!!song.map);
   dedupPno(lines,size);
   const letters='ABCDEFGHIJK';
   const seats=LAYOUT[size].map((s,i)=>({inst:s[0],role:s[1],pan:s[2],row:s[3],label:letters[i],cents:(i%3-1)*4,vx:s[4]!=null?s[4]:s[2]}));
   const events=[];
-  seats.forEach((s,si)=>lines[s.role].forEach(n=>{if(n.q>=endQ)return;events.push({seat:si,b:n.q/qb,dp:Math.min(n.d*.95,endQ-n.q)/qb,m:n.m,v:n.v});}));
+  seats.forEach((s,si)=>lines[s.role].forEach(n=>{if(n.q>=endQ)return;events.push({seat:si,b:n.q/qb,dp:Math.min(n.d*.95,endQ-n.q)/qb,m:n.m,v:n.v,h:n.h});}));
   events.sort((a,b)=>a.b-b.b||a.seat-b.seat);
   return {seats,events,totalBeats:endQ/qb,barDyn:song.bars.map(b=>DYN[b.d])};
 }
 // 피아노가 바이올린과 같은 때 같은 음을 치면 소리가 겹치기만 하므로, 무대에 있는 바이올린(선율·제2바이올린)이 맡은 음은 피아노에서 뺀다
+// 피아노 독주: 선율(오른손 h:'r')과 반주·베이스(h:'l')를 한 대가 모두 친다. 같은 때 같은 음은 한 번만
+function soloLine(lines,withHar){
+  const seen=new Map(),add=(arr,h,v)=>(arr||[]).forEach(n=>{if(n.m<0)return;const k=Math.round(n.q*48)+':'+Math.round(n.m);
+    if(!seen.has(k))seen.set(k,{q:n.q,d:n.d,m:n.m,v,h,st:n.st});});
+  add(lines.mel,'r',.62);if(withHar)add(lines.har,'l',.4);add(lines.bass,'l',.42);add(lines.pno,'l',.36);
+  const all=[...seen.values()].sort((a,b)=>a.q-b.q),top=new Map();
+  // 오른손 = 같은 때 울리는 음 중 가장 높은 음(가온 솔 이상)
+  all.forEach(n=>{const k=Math.round(n.q*48),t=top.get(k);if(!t||n.m>t.m)top.set(k,n);});
+  all.forEach(n=>{n.h=(top.get(Math.round(n.q*48))===n&&n.m>=55)?'r':'l';n.v=n.h==='r'?.62:Math.min(n.v,.42);});
+  return all;
+}
 function dedupPno(lines,size){
   const roles=new Set(LAYOUT[size].filter(s=>s[0]==='violin'||s[0]==='violin2').map(s=>s[1]));
   const key=n=>Math.round(n.q*48)+':'+n.m,taken=new Set();
@@ -651,13 +669,14 @@ function compile(song,size){
     if(bi===0||dynOf(bi-1)<.79) lines.perc.push({q:bi*Q,d:2,m:-2,v:.6});
   });
   // 좌석 & 이벤트
+  if(size==='p')lines.solo=soloLine(lines,!!song.map);
   dedupPno(lines,size);
   const letters='ABCDEFGHIJK';
   const seats=LAYOUT[size].map((s,i)=>({inst:s[0],role:s[1],pan:s[2],row:s[3],label:letters[i],cents:(i%3-1)*4,vx:s[4]!=null?s[4]:s[2]}));
   const qpb=song.qPerBeat,events=[];
   seats.forEach((s,si)=>lines[s.role].forEach(n=>{
     const dPlay=n.st?Math.min(n.d*.55,.3):n.d*.95;
-    events.push({seat:si,b:n.q/qpb,dp:dPlay/qpb,m:n.m,v:n.v,ci:n.ci,kind:n.kind});
+    events.push({seat:si,b:n.q/qpb,dp:dPlay/qpb,m:n.m,v:n.v,ci:n.ci,kind:n.kind,h:n.h});
   }));
   events.sort((a,b)=>a.b-b.b||a.seat-b.seat);
   return {seats,events,totalBeats:endQ/qpb,barDyn:bars.map(b=>DYN[b.d])};
@@ -794,7 +813,7 @@ const DYN_NAMES=[['pp',.12],['p',.3],['mp',.45],['mf',.6],['f',.8],['ff',1]];
 const dynName=v=>DYN_NAMES.reduce((a,b)=>Math.abs(b[1]-v)<Math.abs(a[1]-v)?b:a)[0];
 
 let selSong=null,selDiff='easy',selSize=3;
-const SIZES=[3,5,7,11];
+const SIZES=[3,5,7,11,'p'];
 const recKey=(diff,size)=>diff+'-'+size;
 function bestKey(){return 'maestro-best2';}
 function spatialOn(){return $('spatial').checked;}
@@ -818,16 +837,17 @@ function renderMenu(){
   $('songCards').innerHTML=list.map(s=>{
     const open=s.id===selSong;
     const b=best[s.id+'/'+recKey(selDiff,selSize)];
-    const diffs=open?`<div class="optLab">인원</div><div class="diffs">${SIZES.map(n=>`<div class="dbtn ${n===selSize?'sel':''}" data-size="${n}"><b>${n}명</b></div>`).join('')}</div>
+    const diffs=open?`<div class="optLab">인원</div><div class="diffs five">${SIZES.map(n=>`<div class="dbtn ${n===selSize?'sel':''}" data-size="${n}"><b>${n==='p'?'🎹 피아노':n+'명'}</b></div>`).join('')}</div>
       <div class="optLab">난이도</div><div class="diffs">${Object.entries(DIFF).map(([k,d])=>`<div class="dbtn ${k===selDiff?'sel':''}" data-diff="${k}"><b>${d.name}</b></div>`).join('')}</div>
       <div class="dinfo">${DIFF[selDiff].info}${b!=null?` · <span class="bs">최고 ${b}</span>`:''}</div>
       <button class="go" data-go="1">연주 시작</button>`:'';
     return `<div class="card song ${open?'sel':''} ${s.boss?'boss':''}" data-song="${s.id}">${s.boss?'<span class="bossTag">👑 보스</span>':''}<b>${s.title}</b><div class="meta">${s.composer} · ${s.meterTxt} · ${s.beatSym}=${s.bars[0].tp}</div>${diffs}</div>`;
   }).join('');
 }
+$('ansBar').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-ans]');if(b){e.preventDefault();answerSolo(b.dataset.ans);}});
 $('songCards').addEventListener('click',e=>{
   if(e.target.closest('[data-go]')){initAudio();ctx.resume().then(()=>startGame(selSong,selSize,selDiff));return;}
-  const z=e.target.closest('[data-size]');if(z){selSize=+z.dataset.size;renderMenu();return;}
+  const z=e.target.closest('[data-size]');if(z){selSize=z.dataset.size==='p'?'p':+z.dataset.size;renderMenu();return;}
   const d=e.target.closest('[data-diff]');if(d){selDiff=d.dataset.diff;renderMenu();return;}
   const c=e.target.closest('[data-song]');if(c){selSong=selSong===c.dataset.song?null:c.dataset.song;renderMenu();}
 });
@@ -870,7 +890,9 @@ async function startGame(songId,size,diff){
     scoreC:0,bonus:0,evaluated:-1,beatHits:0,ictus:new Map(),ivs:[],patOk:0,patBad:0,b1:null,lastPt:null,judge:null,sk:null,userLevel:.45,lastIctus:null,lastIctusBeat:null,
     padPtr:null,trail:[],ripples:[],running:true
   });
-  $('hudTitle').textContent=`${song.title} · ${G.size}명 · ${G.cfg.name}`;
+  $('hudTitle').textContent=`${song.title} · ${sizeLabel(G.size)} · ${G.cfg.name}`;
+  $('ansBar').classList.toggle('hidden',G.size!=='p');
+  $('footTxt').textContent=G.size==='p'?'오른손 선율이 이상해지면 어떻게 틀렸는지 골라라':'이상하게 연주하는 단원을 찾아 탭하라';
 
   buildStage();
   requestAnimationFrame(loop);
@@ -905,7 +927,7 @@ function buildStage(){
     d.style.left=`${50+s.vx*36}%`;d.style.top=TOP[s.row];d.style.setProperty('--sc',SC[s.row]);d.style.zIndex=5-s.row;
     const I=INST[s.inst];
     d.innerHTML=`<div class="pool"></div>${musicianSVG(i)}<span class="ins">${I.emoji}</span><span class="lab">${s.label}</span><div class="nm">${three?I.short:I.name}</div>`;
-    d.addEventListener('pointerdown',e=>{e.preventDefault();accuse(i);});
+    d.addEventListener('pointerdown',e=>{e.preventDefault();if(G.size!=='p')accuse(i);});
     st.appendChild(d);s.el=d;
   });
 }
@@ -915,12 +937,19 @@ function scheduleEv(ev,t,now){
   const err=G.errs.find(e=>e.seat===ev.seat&&!e.done);
   if(err){
     let applied=true;
-    if(err.type==='pitch'){if(ev.m<0||(ev.ci!==undefined&&ev.ci!==err.ci))applied=false;else m=ev.m+err.shift/100;}
+    // 피아노 독주에서는 오른손(선율)만 틀려 왼손이 기준이 된다
+    if(G.size==='p'&&ev.h!=='r')applied=false;
+    // 박자·입장 미스는 처음 틀린 음부터 정해진 박 수 동안만 소리에 드러난다(그 뒤로는 제대로 연주, 지적은 제한 시간까지 가능)
+    const WIN={timing:3,mute:1.5}[err.type];
+    if(applied&&WIN&&err.startB!=null&&ev.b>=err.startB+WIN)applied=false;
+    if(applied&&WIN&&err.startB==null)err.startB=ev.b;
+    if(!applied){}
+    else if(err.type==='pitch'){if(ev.m<0||(ev.ci!==undefined&&ev.ci!==err.ci))applied=false;else m=ev.m+err.shift/100;}
     else if(err.type==='timing'){const o=err.off/G.rate;tt=Math.max(now,tt+o);}   // off: 박 단위(+ 늦게, − 일찍)
     else if(err.type==='dyn'){v=ev.v*err.mul;}
     if(applied){
       if(err.firstAt==null){err.firstAt=tt;err.deadline=tt+G.cfg.T;}
-      if(err.type==='mute'&&Math.random()<G.cfg.skip)return;   // 일부 음만 빠뜨려 '늦게/덜 들어오는' 느낌
+      if(err.type==='mute')return;   // 들어올 자리에서 1.5박 동안 음을 내지 않음(늦게 들어옴)
     }
   }
   const sd=G.barDyn[barIndexAt(ev.b)];
@@ -946,17 +975,24 @@ function maybeSpawn(now){
   const winB=G.pos+3*G.rate,cnt={};
   for(let i=G.idx;i<G.events.length&&G.events[i].b<winB;i++){const s=G.events[i].seat;cnt[s]=(cnt[s]||0)+1;}
   let cands=G.seats.map((s,i)=>i).filter(i=>(cnt[i]||0)>=2&&!G.errs.some(e=>!e.done&&e.seat===i));
-  const want=Math.min(pickN(c.group),c.maxErr-active,cands.length);
+  const solo=G.size==='p';
+  // 지금 실제로 연주 중인 사람 수(앞으로 3초 안에 음이 있는 단원)
+  const playing=G.seats.filter((s,i)=>(cnt[i]||0)>=1).length;
+  const want=solo?Math.min(1-active,cands.length):Math.min(pickN(c.group),c.maxErr-active,cands.length);
   if(want<=0){G.nextErrAt=now+1;return;}
   const sd=G.barDyn[barIndexAt(G.pos)];
   for(let k=0;k<want;k++){
     const si=pick(cands),seatS=G.seats[si];cands=cands.filter(x=>x!==si);
     // 선율을 혼자 맡은 단원은 음을 빼먹으면 너무 티가 나므로 입장 미스 제외
-    const solo=seatS.role==='mel'&&G.seats.filter(x=>x.role==='mel').length===1;
-    let types=INST[seatS.inst].errs.filter(t=>t!=='mute'||(cnt[si]>=3&&!solo));
-    // 동시에 박자를 틀리는 단원은 전체 인원의 1/3까지(3·5명이면 1명, 7명 2명, 11명 3명)
-    const nTimNow=G.errs.filter(e=>!e.done&&e.type==='timing').length;
-    if(nTimNow+1>Math.max(1,Math.floor(G.seats.length/3)))types=types.filter(t=>t!=='timing');
+    const melSolo=seatS.role==='mel'&&G.seats.filter(x=>x.role==='mel').length===1;
+    let types=solo?['pitch','timing']:INST[seatS.inst].errs.filter(t=>t!=='mute'||(cnt[si]>=3&&!melSolo));
+    if(!solo){
+      // 실제 연주자가 2명 이하면 박자·입장 미스 없음
+      if(playing<=2)types=types.filter(t=>t==='pitch');
+      // 동시에 박자를 틀리는 사람은 지금 연주 중인 사람의 1/3까지
+      const nTimNow=G.errs.filter(e=>!e.done&&e.type==='timing').length;
+      if(nTimNow+1>Math.max(1,Math.floor(playing/3)))types=types.filter(t=>t!=='timing');
+    }
     if(!types.length)continue;   // 박자 미스만 낼 수 있는 단원(큰북)은 이번엔 건너뜀
     G.errs.push({seat:si,type:pick(types),created:now,firstAt:null,deadline:null,done:false,
       shift:(Math.random()<.5?-1:1)*c.cents,ci:G.diff==='expert'?1:0,
@@ -987,6 +1023,18 @@ function accuse(si){
     G.nf++;flashSeat(si,'miss');popup(si,`−${G.cfg.P} 오지적`,'bad');
   }
 }
+const ANS={up:['pitch',1,'음이 높음'],down:['pitch',-1,'음이 낮음'],late:['timing',1,'박자 밀림'],early:['timing',-1,'박자 빨라짐']};
+function answerSolo(key){
+  if(!G.running||G.pos<0)return;
+  const now=ctx.currentTime,[type,dir,label]=ANS[key];
+  const e=G.errs.find(x=>!x.done&&x.firstAt!=null&&now>=x.firstAt-.05);
+  if(e&&e.type===type&&Math.sign(type==='pitch'?e.shift:e.off)===dir){
+    e.done=true;const dt=Math.max(0,now-e.firstAt),R0=.2;
+    const B=Math.max(10,Math.round(B0[e.type]*G.cfg.k*Math.pow(Math.max(0,1-Math.max(0,dt-R0)/(G.cfg.T-R0)),2)));
+    G.bonus+=B;G.caught.push({type:e.type,B,dt});flashSeat(0,'hit');popup(0,`+${B} ${label} · ${dt.toFixed(1)}초`,'good');
+  }else{G.nf++;flashSeat(0,'miss');popup(0,`−${G.cfg.P} ${e?'방향·종류가 다름':'오지적'}`,'bad');}
+}
+const sizeLabel=z=>z==='p'?'피아노 독주':`${z}명`;
 function flashSeat(si,cls){const el=G.seats[si].el;el.classList.remove('hit','miss');void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),700);}
 function popup(si,txt,cls){
   const s=G.seats[si],p=document.createElement('div');p.className='pop '+cls;p.textContent=txt;
@@ -1242,7 +1290,7 @@ function finish(){
   const cloudOld=Acc.cloud[key],cloudBest=cloudOld==null||S>cloudOld;
   const byType=Object.keys(TYPE_KO).map(t=>{const n=G.caught.filter(x=>x.type===t).length;return n?`${TYPE_KO[t]} ${n}`:null;}).filter(Boolean).join(', ')||'없음';
   $('resBox').innerHTML=`
-    <div style="text-align:center;color:var(--dim);font-size:13px">${G.song.title} · ${G.size}명 · ${c.name}</div>
+    <div style="text-align:center;color:var(--dim);font-size:13px">${G.song.title} · ${sizeLabel(G.size)} · ${c.name}</div>
     <div class="grade">${grade}</div>
     <div class="formula">S = ΣB<sub>i</sub> − n<sub>f</sub>·P</div>
     <table class="res">
