@@ -14,9 +14,9 @@ S = []
 # 겨울바람: 1~4마디 느린 서주는 빼고 5마디(Allegro con brio)부터 26마디
 f = '/tmp/gh/chopin-opus-25/includes/etude-op25-no11-parts.ily'
 rh = lyparse.parse(f, 'rightHand', 'english'); lh = lyparse.parse(f, 'leftHand', 'english')
-Q = 4; s0 = 16; nb = 26
+Q = 4; s0 = 0; nb = 40
 S.append(dict(id='winterwind', title='겨울바람 Op.25 No.11', composer='F. 쇼팽', meterTxt='4/4', beatSym='♩',
-    kw='winter wind etude chopin op 25 no 11 겨울바람 에튀드 연습곡', qPerBar=Q, qPerBeat=1, key=9, boss=True, nBars=nb, tp=138, dyn='f',
+    kw='winter wind etude chopin op 25 no 11 겨울바람 에튀드 연습곡', qPerBar=Q, qPerBeat=1, key=9, boss=True, nBars=nb, tp=138, dyn='f',slow=[4, 60],
     parts={'rh': flat(rh, s0, s0 + nb * Q), 'lh': flat(lh, s0, s0 + nb * Q)}))
 # 사탕요정의 춤: 선율 + 화음 기호 → 화음 구성음/베이스 파트 생성
 src = open('/tmp/gh/neonscribe_lilypond-lead-sheets/Core/Dance of the Sugar Plum Fairy - Ly Core - Em.ly').read()
